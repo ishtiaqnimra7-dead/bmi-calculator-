@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free BMI Calculator to calculate Body Mass Index instantly. Supports kg, cm, feet & inches. Get instant health category results like underweight, normal, overweight, or obese.">
+<meta name="keywords" content="BMI calculator, body mass index, health calculator, weight checker, fitness tool, BMI online free, calculate BMI in kg and feet">
+<meta name="author" content="FitCore Hub">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Free BMI Calculator">
+<meta property="og:description" content="Calculate your BMI instantly with kg, cm, and feet inputs. Get health insights in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ishtiaqnimra7-dead.github.io/bmi-calculator/">
+<meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=BMI+Calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BMI Calculator">
+<meta name="twitter:description" content="Instant BMI calculator with height in cm and feet.">
+<meta name="twitter:image" content="https://via.placeholder.com/1200x630.png?text=BMI+Calculator">
+<link rel="canonical" href="https://ishtiaqnimra7-dead.github.io/bmi-calculator/">
+<link rel="icon" href="https://via.placeholder.com/32.png">
+
+<title>Free BMI Calculator | Check Body Mass Index Instantly</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+
+:root {
+  --card: rgba(14, 23, 41, 0.9);
+  --lime: #84cc16;
+  --teal: #14b8a6;
+  --orange: #f97316;
+  --red: #ef4444;
+  --white: #ffffff;
+  --muted: #9ca3af;
+
+  --display: 'Bebas Neue', sans-serif;
+  --body: 'DM Sans', sans-serif;
+  --mono: 'Space Mono', monospace;
+}
+
+/* ================= GLOBAL ================= */
+body {
+  margin: 0;
+  font-family: var(--body);
+  background: radial-gradient(circle at top, #1e293b, #020617);
+  color: var(--white);
+}
+
+/* ================= INTRO ================= */
+.bmi-intro {
+  text-align: center;
+  margin-top: 60px;
+  font-size: 32px;
+  font-family: var(--display);
+  letter-spacing: 1px;
+}
+
+.cursor {
+  animation: blink 1s infinite;
+  color: var(--lime);
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+
+/* ================= BMI SCALE BAR FIX ================= */
+.bmi-scale {
+  display: flex;
+  height: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.bmi-scale-seg {
+  flex: 1;
+  height: 100%;
+}
+
+.bmi-scale-labels span {
+  flex: 1;
+} 
+.bmi-calc {
+  max-width: 600px;
+  margin: 40px auto;
+  background: var(--card);
+  padding: 30px;
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+  border: 1px solid #1f2937;
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.bmi-calc:hover {
+  transform: translateY(-5px);
+}
+
+.bmi-calc::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: radial-gradient(circle, rgba(132,204,22,0.1), transparent 60%);
+  pointer-events: none;
+}
+
+/* ================= FORM ================= */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #1f2933;
+  background: #020617;
+  color: white;
+}
+
+.form-input:focus {
+  border-color: var(--lime);
+  outline: none;
+  box-shadow: 0 0 10px rgba(132,204,22,0.4);
+}
+
+/* ================= BUTTON ================= */
+.btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.btn-lime {
+  background: linear-gradient(135deg, #84cc16, #65a30d);
+  color: black;
+}
+
+.btn-lime:hover {
+  transform: translateY(-2px);
+}
+
+/* ================= RESULT ================= */
+.bmi-result {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  background: #020617;
+  border-radius: 10px;
+  text-align: center;
+  animation: fadeIn 0.5s;
+}
+
+.bmi-number {
+  font-size: 48px;
+  font-family: var(--display);
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1;}
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="bmi-intro">
+  <span id="bmi-text"></span><span class="cursor">|</span>
+</div>
+
+<div class="bmi-calc">
+
+  <h3 style="font-family:var(--display);font-size:32px;margin-bottom:20px;">
+    <i class="fa-solid fa-calculator" style="color:var(--lime);margin-right:10px;"></i>
+    BMI CALCULATOR
+  </h3>
+
+  <!-- Weight -->
+  <div class="form-group">
+    <label class="form-label">Weight (kg)</label>
+    <input class="form-input" type="number" id="bmi-weight">
+  </div>
+
+  <!-- Height Toggle -->
+  <div class="form-group">
+    <label class="form-label">Height Unit</label>
+    <select class="form-input" id="height-unit" onchange="toggleHeightInputs()">
+      <option value="cm">Centimeters</option>
+      <option value="ft">Feet & Inches</option>
+    </select>
+  </div>
+
+  <!-- CM Input -->
+  <div class="form-group" id="cm-input">
+    <label class="form-label">Height (cm)</label>
+    <input class="form-input" type="number" id="bmi-height-cm">
+  </div>
+
+  <!-- Feet Input -->
+  <div class="form-row" id="ft-input" style="display:none;">
+    <div class="form-group">
+      <label class="form-label">Feet</label>
+      <input class="form-input" type="number" id="bmi-feet">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Inches</label>
+      <input class="form-input" type="number" id="bmi-inches">
+    </div>
+  </div>
+
+  <button class="btn btn-lime" onclick="calculateBMI()">Calculate My BMI</button>
+
+  <!-- RESULT -->
+  <div class="bmi-result" id="bmi-result" style="display:none;">
+            <div class="bmi-number" id="bmi-value">24.5</div>
+            <div class="bmi-category" id="bmi-cat">Normal Weight ✓</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:8px;" id="bmi-advice">You're in a healthy range. Maintain with regular exercise and balanced nutrition.</div>
+            <div class="bmi-scale" style="margin-top:20px;">
+              <div class="bmi-scale-seg" style="background:#4488ff;"></div>
+              <div class="bmi-scale-seg" style="background:var(--teal);"></div>
+              <div class="bmi-scale-seg" style="background:var(--orange);"></div>
+              <div class="bmi-scale-seg" style="background:var(--red);"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-family:var(--mono);margin-top:6px;"><span>Underweight<br>&lt;18.5</span><span>Normal<br>18.5–24.9</span><span>Overweight<br>25–29.9</span><span>Obese<br>&gt;30</span></div>
+          </div>
+
+    
+  </div>
+
+</div>
+
+<script>
+
+/* Toggle Height Inputs */
+function toggleHeightInputs() {
+  const unit = document.getElementById("height-unit").value;
+
+  document.getElementById("cm-input").style.display = unit === "cm" ? "block" : "none";
+  document.getElementById("ft-input").style.display = unit === "ft" ? "grid" : "none";
+}
+
+/* BMI Calculation */
+function calculateBMI() {
+  const weight = parseFloat(document.getElementById("bmi-weight").value);
+  const unit = document.getElementById("height-unit").value;
+
+  let heightM;
+
+  if (unit === "cm") {
+    const cm = parseFloat(document.getElementById("bmi-height-cm").value);
+    heightM = cm / 100;
+  } else {
+    const ft = parseFloat(document.getElementById("bmi-feet").value);
+    const inch = parseFloat(document.getElementById("bmi-inches").value);
+    heightM = ((ft * 12) + inch) * 0.0254;
+  }
+
+  if (!weight || !heightM) {
+    alert("Please enter valid inputs");
+    return;
+  }
+
+  const bmi = (weight / (heightM * heightM)).toFixed(1);
+
+  let cat, col, advice;
+
+  if (bmi < 18.5) { cat = 'Underweight'; advice = 'Focus on caloric surplus, strength training, and nutrient-dense foods.'; col = '#4488ff'; }
+  else if (bmi < 25) { cat = 'Normal Weight ✓'; advice = "You're in a healthy range! Maintain with regular exercise and balanced nutrition."; col = 'var(--teal)'; }
+  else if (bmi < 30) { cat = 'Overweight'; advice = 'Consider a moderate caloric deficit, cardio training, and consulting a nutritionist.'; col = 'var(--orange)'; }
+  else { cat = 'Obese'; advice = 'We strongly recommend you consulting certified trainers and nutritionists for a personalized plan.'; col = 'var(--red)'; }
+  document.getElementById('bmi-value').textContent = bmi;
+  document.getElementById('bmi-value').style.color = col;
+  document.getElementById('bmi-cat').textContent = cat;
+  document.getElementById('bmi-cat').style.color = col;
+  document.getElementById('bmi-advice').textContent = advice;
+  document.getElementById('bmi-result').style.display = 'block';
+}
+
+/* Typing Effect */
+const text = "Calculate your BMI instantly";
+let i = 0;
+function typeEffect() {
+  if (i < text.length) {
+    document.getElementById("bmi-text").textContent += text.charAt(i);
+    i++;
+    setTimeout(typeEffect, 40);
+  }
+}
+typeEffect();
+
+</script>
+
+</body>
+
+</html>
